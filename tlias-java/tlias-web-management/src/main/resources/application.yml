@@ -1,0 +1,50 @@
+# Spring Boot应用配置
+spring:
+  # 应用程序配置
+  application:
+    # 应用程序名称
+    name: tlias-web-management
+
+  # 数据源配置
+  datasource:
+    # 数据库连接URL
+    url: jdbc:mysql://localhost:3306/tlias
+    # 数据库驱动类名
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 数据库用户名
+    username: root
+    # 数据库密码
+    password: root
+
+  # 文件上传配置
+  servlet:
+    multipart:
+      # 单个文件上传大小限制
+      max-file-size: 10MB
+      # 整个请求上传数据大小限制
+      max-request-size: 100MB
+
+# MyBatis框架配置
+mybatis:
+  # MyBatis配置项
+  configuration:
+    # 日志实现配置：配置MyBatis使用标准输出作为日志实现，便于调试和查看SQL执行情况
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # 驼峰命名转换配置：自动将下划线命名的数据库字段映射到驼峰命名的Java属性
+    map-underscore-to-camel-case: true
+
+# 日志配置
+logging:
+  level:
+    # 设置Spring JDBC事务管理器的日志级别为debug，便于查看事务执行情况
+    org.springframework.jdbc.support.JdbcTransactionManager: debug
+
+# 阿里云OSS配置
+aliyun:
+  oss:
+    # OSS服务接入点
+    endpoint: https://oss-cn-beijing.aliyuncs.com
+    # 存储空间名称
+    bucket-name: j-w-s
+    # 地域标识
+    region: cn-beijing

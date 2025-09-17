@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Maven项目对象模型(POM)配置文件
+    用于定义tlias-pojo模块的项目配置信息
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <!-- POM模型版本 -->
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 父项目配置，继承tlias-common项目的配置 -->
+    <parent>
+        <groupId>xyz.hw2</groupId>
+        <artifactId>tlias-common</artifactId>
+        <version>1.0-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <!-- 当前模块的唯一标识符 -->
+    <artifactId>tlias-pojo</artifactId>
+
+    <!-- 项目依赖配置 -->
+    <dependencies>
+        <!-- Spring Boot启动器依赖，提供Spring Boot核心功能 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter</artifactId>
+        </dependency>
+
+        <!-- Lombok依赖，用于简化Java实体类的开发 -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+        </dependency>
+    </dependencies>
+</project>
+

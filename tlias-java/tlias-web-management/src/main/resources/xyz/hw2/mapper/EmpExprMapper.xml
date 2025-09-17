@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 员工工作经历映射配置文件 -->
+<!-- 用于定义员工工作经历表(emp_expr)的SQL操作映射 -->
+<mapper namespace="xyz.hw2.mapper.EmpExprMapper">
+    <!-- 批量插入员工的工作经历 -->
+    <!--
+        foreach 标签说明：
+            collection：要遍历的集合名称
+            item：集合中的每个元素的别名
+            separator：每次循环之间的分隔符
+     -->
+    <insert id="insertBatch">
+        insert into emp_expr(emp_id, begin, end, company, job) values
+        <!-- 遍历exprList集合，为每个工作经历对象生成一组values -->
+        <foreach collection="exprList" item="expr" separator=",">
+            (#{expr.empId}, #{expr.begin}, #{expr.end}, #{expr.company}, #{expr.job})
+        </foreach>
+    </insert>
+
+    <!-- 批量删除员工工作经历 -->
+    <!-- 根据员工ID列表批量删除相关的工作经历记录 -->
+    <delete id="deleteByEmpIds">
+        delete from emp_expr where emp_id in
+        <!-- 遍历empIds集合，将所有ID构造成IN查询条件 -->
+        <foreach collection="empIds" item="empId" separator="," open="(" close=")">
+            #{empId}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Maven项目对象模型(POM)配置文件
+    用于配置aliyun-oss-spring-boot-autoconfigure模块的构建信息和依赖关系
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <!-- POM模型版本，固定值4.0.0 -->
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        父项目配置
+        继承tlias-starters父项目的配置，实现统一的版本管理和依赖管理
+    -->
+    <parent>
+        <groupId>xyz.hw2</groupId>
+        <artifactId>tlias-starters</artifactId>
+        <version>1.0-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <!--
+        当前模块的唯一标识符
+        用于标识阿里云OSS的Spring Boot自动配置模块
+    -->
+    <artifactId>aliyun-oss-spring-boot-autoconfigure</artifactId>
+
+    <!--
+        模块版本号
+        使用属性占位符，从父项目或属性文件中获取实际版本值
+    -->
+    <version>${aliyun.oss.starter.version}</version>
+
+    <!--
+        项目依赖配置
+        定义当前模块所需的第三方库和框架依赖
+    -->
+    <dependencies>
+        <!-- Spring Boot基础启动器依赖，提供Spring Boot核心功能 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter</artifactId>
+        </dependency>
+
+        <!-- 阿里云OSS SDK依赖，提供对象存储服务的核心功能 -->
+        <dependency>
+            <groupId>com.aliyun.oss</groupId>
+            <artifactId>aliyun-sdk-oss</artifactId>
+        </dependency>
+
+        <!-- JAXB API依赖，用于XML数据绑定处理 -->
+        <dependency>
+            <groupId>javax.xml.bind</groupId>
+            <artifactId>jaxb-api</artifactId>
+        </dependency>
+
+        <!-- JAXB运行时依赖，提供XML解析和生成功能 -->
+        <dependency>
+            <groupId>org.glassfish.jaxb</groupId>
+            <artifactId>jaxb-runtime</artifactId>
+        </dependency>
+    </dependencies>
+</project>
+

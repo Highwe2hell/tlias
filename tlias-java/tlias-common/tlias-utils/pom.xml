@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Maven项目对象模型(POM)配置文件
+    用于定义tlias-utils模块的项目配置信息
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <!-- POM模型版本 -->
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        父项目配置
+        继承tlias-common父项目的配置信息
+    -->
+    <parent>
+        <!-- 父项目组ID -->
+        <groupId>xyz.hw2</groupId>
+        <!-- 父项目artifactId -->
+        <artifactId>tlias-common</artifactId>
+        <!-- 父项目版本号 -->
+        <version>1.0-SNAPSHOT</version>
+        <!-- 相对于当前POM的父项目POM路径 -->
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <!-- 当前项目的artifactId -->
+    <artifactId>tlias-utils</artifactId>
+
+    <!--
+        项目依赖配置
+        定义当前模块所需的所有外部依赖包
+    -->
+    <dependencies>
+        <!--
+            内部依赖配置
+            依赖tlias-pojo模块提供的POJO类
+        -->
+        <dependency>
+            <!-- 依赖组ID -->
+            <groupId>xyz.hw2</groupId>
+            <!-- 依赖artifactId -->
+            <artifactId>tlias-pojo</artifactId>
+        </dependency>
+
+        <!--
+            外部依赖配置
+            依赖jjwt库用于JWT令牌处理
+        -->
+        <dependency>
+            <!-- JWT库组ID -->
+            <groupId>io.jsonwebtoken</groupId>
+            <!-- JWT库artifactId -->
+            <artifactId>jjwt</artifactId>
+        </dependency>
+    </dependencies>
+</project>
+

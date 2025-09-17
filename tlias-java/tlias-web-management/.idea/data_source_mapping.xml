@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourcePerFileMappings">
+    <file url="file://$PROJECT_DIR$/src/main/java/xyz/hw2/tliaswebmanagement/mapper/ClazzMapper.java" value="35fa35e1-02ff-4aa4-9f6d-d684cd691178" />
+    <file url="file://$PROJECT_DIR$/src/main/java/xyz/hw2/tliaswebmanagement/mapper/DeptMapper.java" value="35fa35e1-02ff-4aa4-9f6d-d684cd691178" />
+    <file url="file://$PROJECT_DIR$/src/main/java/xyz/hw2/tliaswebmanagement/mapper/EmpLogMapper.java" value="35fa35e1-02ff-4aa4-9f6d-d684cd691178" />
+    <file url="file://$PROJECT_DIR$/src/main/java/xyz/hw2/tliaswebmanagement/mapper/EmpMapper.java" value="35fa35e1-02ff-4aa4-9f6d-d684cd691178" />
+    <file url="file://$PROJECT_DIR$/src/main/java/xyz/hw2/tliaswebmanagement/mapper/OperateLogMapper.java" value="35fa35e1-02ff-4aa4-9f6d-d684cd691178" />
+    <file url="file://$PROJECT_DIR$/src/main/java/xyz/hw2/tliaswebmanagement/mapper/StudentMapper.java" value="35fa35e1-02ff-4aa4-9f6d-d684cd691178" />
+    <file url="file://$PROJECT_DIR$/src/main/resources/xyz/hw2/tliaswebmanagement/mapper/ClazzMapper.xml" value="35fa35e1-02ff-4aa4-9f6d-d684cd691178" />
+    <file url="file://$PROJECT_DIR$/src/main/resources/xyz/hw2/tliaswebmanagement/mapper/EmpMapper.xml" value="35fa35e1-02ff-4aa4-9f6d-d684cd691178" />
+    <file url="file://$PROJECT_DIR$/src/main/resources/xyz/hw2/tliaswebmanagement/mapper/StudentMapper.xml" value="35fa35e1-02ff-4aa4-9f6d-d684cd691178" />
+  </component>
+</project>

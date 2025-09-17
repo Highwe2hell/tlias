@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourcePerFileMappings">
+    <file url="file://$PROJECT_DIR$/tlias-web-management/src/main/java/xyz/hw2/mapper/ClazzMapper.java" value="e441419f-d042-4a3f-8aa5-eb3a369676a1" />
+    <file url="file://$PROJECT_DIR$/tlias-web-management/src/main/resources/xyz/hw2/mapper/ClazzMapper.xml" value="e441419f-d042-4a3f-8aa5-eb3a369676a1" />
+    <file url="file://$PROJECT_DIR$/tlias-web-management/src/main/resources/xyz/hw2/mapper/EmpMapper.xml" value="e441419f-d042-4a3f-8aa5-eb3a369676a1" />
+    <file url="file://$PROJECT_DIR$/tlias-web-management/src/main/resources/xyz/hw2/mapper/StudentMapper.xml" value="e441419f-d042-4a3f-8aa5-eb3a369676a1" />
+  </component>
+</project>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Maven项目对象模型(POM)配置文件
+    用于定义tlias-starters模块的项目配置信息
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <!-- POM模型版本，固定值为4.0.0 -->
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        父项目配置
+        继承tlias-project父项目的配置，实现配置的统一管理
+    -->
+    <parent>
+        <!-- 父项目组ID -->
+        <groupId>xyz.hw2</groupId>
+        <!-- 父项目artifactId -->
+        <artifactId>tlias-java</artifactId>
+        <!-- 父项目版本号 -->
+        <version>1.0-SNAPSHOT</version>
+        <!-- 父项目POM文件相对路径 -->
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <!-- 当前模块的artifactId -->
+    <artifactId>tlias-starters</artifactId>
+    <!-- 项目打包方式，pom表示聚合模块 -->
+    <packaging>pom</packaging>
+
+    <!--
+        子模块配置
+        定义当前聚合模块包含的子模块列表
+    -->
+    <modules>
+        <!-- 阿里云OSS自动配置模块 -->
+        <module>aliyun-oss-spring-boot-autoconfigure</module>
+        <!-- 阿里云OSS启动器模块 -->
+        <module>aliyun-oss-spring-boot-starter</module>
+    </modules>
+</project>
+

@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Maven项目对象模型（POM）文件，用于定义项目的构建配置、依赖管理以及模块结构。
+    该文件是整个项目的根POM，定义了项目的通用属性和子模块的依赖版本管理。
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <!-- 指定当前POM模型的版本 -->
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        父项目配置，继承Spring Boot的starter-parent，以便使用其默认配置和插件管理。
+        groupId: 父项目的组织ID
+        artifactId: 父项目的构件ID
+        version: 父项目的版本号
+        relativePath: 相对路径，空值表示从仓库中查找父项目
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.2.5</version>
+        <relativePath/>
+    </parent>
+
+    <!-- 当前项目的组织ID -->
+    <groupId>xyz.hw2</groupId>
+    <!-- 当前项目的构件ID -->
+    <artifactId>tlias-java</artifactId>
+    <!-- 当前项目的版本号 -->
+    <version>1.0-SNAPSHOT</version>
+    <!-- 项目打包方式为pom，表示这是一个聚合项目 -->
+    <packaging>pom</packaging>
+
+    <!-- 定义项目的子模块列表 -->
+    <modules>
+        <!-- 公共模块 -->
+        <module>tlias-common</module>
+        <!-- 自定义starter模块 -->
+        <module>tlias-starters</module>
+        <!-- Web管理模块 -->
+        <module>tlias-web-management</module>
+    </modules>
+
+    <!--
+        项目中使用的属性定义，包括自定义属性和第三方库的版本号。
+        这些属性可以在整个项目中被引用，便于统一管理和版本控制。
+    -->
+    <properties>
+        <!-- 项目内部模块的版本 -->
+        <tlias.project.version>1.0-SNAPSHOT</tlias.project.version>
+        <!-- 阿里云OSS Starter的版本 -->
+        <aliyun.oss.starter.version>1.0-SNAPSHOT</aliyun.oss.starter.version>
+
+        <!-- MyBatis Starter版本 -->
+        <mybatis.starter.version>3.0.3</mybatis.starter.version>
+        <!-- PageHelper分页插件版本 -->
+        <pagehelper.starter.version>2.1.0</pagehelper.starter.version>
+        <!-- 阿里云OSS SDK版本 -->
+        <aliyun.sdk.oss.version>3.17.4</aliyun.sdk.oss.version>
+        <!-- JWT工具库版本 -->
+        <jjwt.version>0.9.1</jjwt.version>
+        <!-- Lombok库版本 -->
+        <lombok.version>1.18.30</lombok.version>
+
+        <!-- JAXB API版本 -->
+        <jaxb-api.version>2.3.1</jaxb-api.version>
+        <!-- JAXB运行时版本 -->
+        <jaxb-runtime.version>2.3.3</jaxb-runtime.version>
+    </properties>
+
+    <!--
+        依赖管理部分，定义项目中所有模块可能用到的依赖及其版本。
+        子模块在使用这些依赖时无需指定版本号，由父POM统一管理。
+    -->
+    <dependencyManagement>
+        <dependencies>
+            <!-- tlias-pojo模块依赖 -->
+            <dependency>
+                <groupId>xyz.hw2</groupId>
+                <artifactId>tlias-pojo</artifactId>
+                <version>${tlias.project.version}</version>
+            </dependency>
+
+            <!-- tlias-utils模块依赖 -->
+            <dependency>
+                <groupId>xyz.hw2</groupId>
+                <artifactId>tlias-utils</artifactId>
+                <version>${tlias.project.version}</version>
+            </dependency>
+
+            <!-- 阿里云OSS Starter依赖 -->
+            <dependency>
+                <groupId>xyz.hw2</groupId>
+                <artifactId>aliyun-oss-spring-boot-starter</artifactId>
+                <version>${aliyun.oss.starter.version}</version>
+            </dependency>
+
+            <!-- 阿里云OSS自动配置依赖 -->
+            <dependency>
+                <groupId>xyz.hw2</groupId>
+                <artifactId>aliyun-oss-spring-boot-autoconfigure</artifactId>
+                <version>${aliyun.oss.starter.version}</version>
+            </dependency>
+
+            <!-- MyBatis Spring Boot Starter依赖 -->
+            <dependency>
+                <groupId>org.mybatis.spring.boot</groupId>
+                <artifactId>mybatis-spring-boot-starter</artifactId>
+                <version>${mybatis.starter.version}</version>
+            </dependency>
+
+            <!-- MyBatis测试依赖 -->
+            <dependency>
+                <groupId>org.mybatis.spring.boot</groupId>
+                <artifactId>mybatis-spring-boot-starter-test</artifactId>
+                <version>${mybatis.starter.version}</version>
+                <scope>test</scope>
+            </dependency>
+
+            <!-- PageHelper分页插件依赖 -->
+            <dependency>
+                <groupId>com.github.pagehelper</groupId>
+                <artifactId>pagehelper-spring-boot-starter</artifactId>
+                <version>${pagehelper.starter.version}</version>
+            </dependency>
+
+            <!-- JWT工具库依赖 -->
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt</artifactId>
+                <version>${jjwt.version}</version>
+            </dependency>
+
+            <!-- Lombok依赖，标记为可选 -->
+            <dependency>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>${lombok.version}</version>
+                <optional>true</optional>
+            </dependency>
+
+            <!-- 阿里云OSS SDK依赖 -->
+            <dependency>
+                <groupId>com.aliyun.oss</groupId>
+                <artifactId>aliyun-sdk-oss</artifactId>
+                <version>${aliyun.sdk.oss.version}</version>
+            </dependency>
+
+            <!-- JAXB API依赖 -->
+            <dependency>
+                <groupId>javax.xml.bind</groupId>
+                <artifactId>jaxb-api</artifactId>
+                <version>${jaxb-api.version}</version>
+            </dependency>
+
+            <!-- JAXB运行时依赖 -->
+            <dependency>
+                <groupId>org.glassfish.jaxb</groupId>
+                <artifactId>jaxb-runtime</artifactId>
+                <version>${jaxb-runtime.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <!--
+        构建配置部分，定义项目构建过程中使用的插件。
+        使用pluginManagement来统一管理插件版本，避免子模块重复配置。
+    -->
+    <build>
+        <pluginManagement>
+            <plugins>
+                <!-- Spring Boot Maven插件配置 -->
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>
